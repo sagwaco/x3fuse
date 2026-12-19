@@ -120,7 +120,10 @@ function runDefault(name: MenuCommand, { advance, toggle }: CommandOptions): boo
   const preset = EXPORTS[name]
   if (name === 'exportSelected' || preset) {
     const returnScreen = screen === 'editor' ? 'editor' : 'queue'
-    const targets = cullTargets(q, mode, screen)
+    const targets =
+      screen === 'editor' && q.selectedIds.size
+        ? q.files.filter((file) => q.selectedIds.has(file.id))
+        : cullTargets(q, mode, screen)
     if (
       screen === 'export' ||
       q.isProcessing ||

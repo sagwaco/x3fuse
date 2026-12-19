@@ -76,7 +76,7 @@ describe('runCommand', () => {
     expect(runCommand('editPhoto')).toBe(false)
   })
 
-  it('exports the cull targets, and in the editor only the formats with the edit', () => {
+  it('exports the selection in the library and editor, limiting editor presets to rendered formats', () => {
     const openExport = vi.fn()
     const exportPreset = vi.fn(async () => {})
     queue.setState({ selectedIds: new Set(['a', 'b']), openExport, exportPreset })
@@ -89,9 +89,9 @@ describe('runCommand', () => {
     useNavStore.setState({ screen: 'editor' })
     queue.setState({ activeId: 'b' })
     expect(runCommand('exportTiff')).toBe(true)
-    expect(exportPreset).toHaveBeenLastCalledWith('tiff', new Set(['b']), 'editor')
+    expect(exportPreset).toHaveBeenLastCalledWith('tiff', new Set(['a', 'b']), 'editor')
     expect(runCommand('exportSelected')).toBe(true)
-    expect(openExport).toHaveBeenLastCalledWith(new Set(['b']), 'editor')
+    expect(openExport).toHaveBeenLastCalledWith(new Set(['a', 'b']), 'editor')
     expect(runCommand('exportDng')).toBe(false)
     expect(runCommand('exportEmbeddedJpg')).toBe(false)
   })

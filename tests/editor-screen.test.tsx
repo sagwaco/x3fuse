@@ -905,8 +905,13 @@ it('puts a divider before Done, then the Export menu and the panel toggle', asyn
   expect(done.nextElementSibling).toBe(exportGroup)
   const toggle = screen.getByRole('button', { name: t('editor.togglePanel') })
   expect(exportGroup.nextElementSibling).toBe(toggle)
-  // Export exports the open photo and comes back to the editor.
+  // Export the selection, falling back to the open photo when nothing is selected.
   const openExport = vi.fn()
+  const other = { id: 'b', path: '/photos/b.X3F', fileName: 'b.X3F' }
+  const selectedIds = new Set([file.id, other.id])
+  act(() => queue.setState({ files: [file, other], selectedIds, openExport }))
+  fireEvent.click(screen.getByRole('button', { name: t('button.convert') }))
+  expect(openExport).toHaveBeenCalledWith(selectedIds, 'editor')
   act(() => queue.setState({ selectedIds: new Set(), openExport }))
   fireEvent.click(screen.getByRole('button', { name: t('button.convert') }))
   expect(openExport).toHaveBeenCalledWith(new Set([file.id]), 'editor')

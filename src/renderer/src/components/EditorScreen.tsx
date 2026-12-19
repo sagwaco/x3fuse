@@ -470,7 +470,8 @@ export function EditorScreen(): React.JSX.Element {
   // Narrow windows move edit buttons into a menu, least important first. Crop mode keeps its own.
   const hidden = useToolbarOverflow(swap.ref, swap.shown ? 0 : OVERFLOW_ORDER.length)
   const folded = new Set(OVERFLOW_ORDER.slice(0, hidden))
-  const exportIds = useMemo(() => (file ? new Set([file.id]) : undefined), [file?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const selectedIds = useQueueStore((state) => state.selectedIds)
+  const exportIds = selectedIds.size || !file ? selectedIds : new Set([file.id])
   const exportMenu = useExportMenu(exportIds, 'editor')
   const naturalSize = useMemo(
     () =>
